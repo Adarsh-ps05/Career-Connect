@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Career Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/common.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900">
+  <div id="navbar"></div>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+    <h1 id="greeting" class="text-2xl font-bold md:text-3xl">Hi there 👋</h1>
+    <p class="mt-2 max-w-2xl text-slate-700">
+      The Career Discovery Test shows which of these 8 careers fits you best. It has a short set of
+      questions followed by a quick interest rating, and takes about 10 minutes.
+    </p>
+
+    <a href="quiz.html" class="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-brand px-6 text-lg font-semibold text-white hover:bg-brand-dark md:w-auto">
+      Start Career Discovery Test
+    </a>
+
+    <h2 class="mb-4 mt-10 text-xl font-semibold">Careers you can explore</h2>
+    <div id="careers"></div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    const careersEl = document.getElementById('careers');
+
+    // Greet by name if the student registered.
+    const user = store.get('cc_user');
+    if (user && user.name) {
+      document.getElementById('greeting').textContent = 'Hi, ' + user.name.split(' ')[0] + ' 👋';
+    }
+
+    function careerCard(c) {
+      return '<li class="rounded-xl border border-slate-200 bg-white p-4">' +
+        '<p class="text-3xl" aria-hidden="true">' + escapeHtml(c.icon) + '</p>' +
+        '<h3 class="mt-2 font-semibold">' + escapeHtml(c.title) + '</h3>' +
+        '<p class="mt-1 text-sm text-slate-600">' + escapeHtml(c.summary) + '</p></li>';
+    }
+
+    async function loadCareers() {
+      showLoading(careersEl);
+      try {
+        const careers = await loadJSON('data/careers.json');
+        if (!careers.length) return showEmpty(careersEl, 'Nothing here yet… careers will appear soon.');
+        careersEl.innerHTML = '<ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">' +
+          careers.map(careerCard).join('') + '</ul>';
+      } catch (err) {
+        showError(careersEl, "We couldn't load the careers right now.", loadCareers);
+      }
+    }
+    loadCareers();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[
+  { "stage": 1, "skill": "Mathematics for ML", "why": "Linear algebra, calculus and probability are the language every ML model is written in.", "weeks": 3,
+    "resources": [
+      { "title": "3Blue1Brown – Essence of Linear Algebra", "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" },
+      { "title": "Khan Academy – Statistics and Probability", "url": "https://www.khanacademy.org/math/statistics-probability" }
+    ] },
+  { "stage": 2, "skill": "Model Deployment", "why": "A model only helps people once it is running somewhere they can use it.", "weeks": 2,
+    "resources": [
+      { "title": "FastAPI Tutorial", "url": "https://fastapi.tiangolo.com/tutorial/" },
+      { "title": "Docker – Getting Started", "url": "https://docs.docker.com/get-started/" }
+    ] },
+  { "stage": 3, "skill": "Deep Learning", "why": "Neural networks power modern vision, speech and language systems.", "weeks": 5,
+    "resources": [
+      { "title": "fast.ai – Practical Deep Learning", "url": "https://course.fast.ai/" },
+      { "title": "Dive into Deep Learning (free book)", "url": "https://d2l.ai/" },
+      { "title": "PyTorch Tutorials", "url": "https://pytorch.org/tutorials/" }
+    ] },
+  { "stage": 4, "skill": "Machine Learning Basics", "why": "Solid fundamentals help you pick, tune and debug the right model.", "weeks": 4,
+    "resources": [
+      { "title": "scikit-learn User Guide", "url": "https://scikit-learn.org/stable/user_guide.html" },
+      { "title": "Kaggle Learn – Intro to Machine Learning", "url": "https://www.kaggle.com/learn/intro-to-machine-learning" }
+    ] },
+  { "stage": 5, "skill": "Statistics", "why": "Statistics lets you judge whether results are real or just luck.", "weeks": 3,
+    "resources": [
+      { "title": "StatQuest with Josh Starmer", "url": "https://www.youtube.com/@statquest" },
+      { "title": "Seeing Theory – visual statistics", "url": "https://seeing-theory.brown.edu/" }
+    ] }
+]

@@ -1,0 +1,14 @@
+{
+  "role": "AI / Machine Learning Engineer",
+  "readiness": 53.5,
+  "testDate": "2026-12-13",
+  "skills": [
+    { "name": "Python", "score": 80 },
+    { "name": "SQL & Data Handling", "score": 72 },
+    { "name": "Statistics", "score": 60 },
+    { "name": "Machine Learning Basics", "score": 55 },
+    { "name": "Mathematics for ML", "score": 45 },
+    { "name": "Deep Learning", "score": 20 },
+    { "name": "Model Deployment", "score": 15 }
+  ]
+}

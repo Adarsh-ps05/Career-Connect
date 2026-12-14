@@ -1,0 +1,14 @@
+[
+  { "id": "aiml-r-01", "roleId": "aiml", "skill": "Python", "type": "mcq", "q": "What does len([1, 2, 3]) return?", "options": ["2", "3", "4", "Error"], "answer": 1 },
+  { "id": "aiml-r-02", "roleId": "aiml", "skill": "Python", "type": "mcq", "q": "Which is a Python dictionary?", "options": ["[1, 2]", "(1, 2)", "{\"a\": 1}", "<a=1>"], "answer": 2 },
+  { "id": "aiml-r-03", "roleId": "aiml", "skill": "Python", "type": "mcq", "q": "Which library is mainly used for arrays and numeric work?", "options": ["NumPy", "Flask", "Pygame", "Tkinter"], "answer": 0 },
+  { "id": "aiml-r-04", "roleId": "aiml", "skill": "Python", "type": "mcq", "q": "What does a list comprehension do?", "options": ["Builds a list in one short expression", "Deletes a list", "Sorts a file", "Opens a network socket"], "answer": 0 },
+
+  { "id": "aiml-r-05", "roleId": "aiml", "skill": "Machine Learning", "type": "mcq", "q": "Which metric suits a classification model?", "options": ["Accuracy", "Pixel count", "File size", "Monitor latency"], "answer": 0 },
+  { "id": "aiml-r-06", "roleId": "aiml", "skill": "Machine Learning", "type": "mcq", "q": "Why split data into train and test sets?", "options": ["To check performance on unseen data", "To make the file smaller", "To hide the labels", "To avoid using Python"], "answer": 0 },
+  { "id": "aiml-r-07", "roleId": "aiml", "skill": "Machine Learning", "type": "mcq", "q": "Which algorithm predicts a continuous number?", "options": ["Linear regression", "Sorting", "Binary search", "Hashing"], "answer": 0 },
+
+  { "id": "aiml-r-08", "roleId": "aiml", "skill": "Deep Learning", "type": "mcq", "q": "What is an activation function for?", "options": ["Adds non-linearity to a neural network", "Stores the dataset", "Draws the graph", "Compresses the model file"], "answer": 0 },
+  { "id": "aiml-r-09", "roleId": "aiml", "skill": "Deep Learning", "type": "mcq", "q": "Which network type is common for images?", "options": ["Convolutional (CNN)", "Spreadsheet", "Linked list", "Hash table"], "answer": 0 },
+  { "id": "aiml-r-10", "roleId": "aiml", "skill": "Deep Learning", "type": "mcq", "q": "What does gradient descent do?", "options": ["Adjusts weights to reduce the loss", "Increases the dataset size", "Prints results", "Encrypts data"], "answer": 0 }
+]

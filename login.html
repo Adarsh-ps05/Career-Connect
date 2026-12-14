@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Career Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/common.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900">
+  <div id="navbar"></div>
+
+  <main class="mx-auto w-full max-w-md flex-1 px-4 py-8">
+    <h1 class="text-2xl font-bold">Welcome back</h1>
+    <p class="mt-1 text-slate-600">Log in to continue your career journey.</p>
+
+    <form id="login-form" class="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-5" novalidate>
+      <div>
+        <label for="email" class="mb-1 block text-sm font-medium">Email</label>
+        <input id="email" type="email" autocomplete="email" aria-describedby="email-error"
+          class="min-h-[44px] w-full rounded-lg border border-slate-300 px-3">
+        <p id="email-error" class="mt-1 hidden text-sm text-red-700" role="alert"></p>
+      </div>
+      <div>
+        <label for="password" class="mb-1 block text-sm font-medium">Password</label>
+        <input id="password" type="password" autocomplete="current-password" aria-describedby="password-error"
+          class="min-h-[44px] w-full rounded-lg border border-slate-300 px-3">
+        <p id="password-error" class="mt-1 hidden text-sm text-red-700" role="alert"></p>
+      </div>
+      <button type="submit" class="min-h-[44px] w-full rounded-lg bg-brand font-semibold text-white hover:bg-brand-dark">Log in</button>
+    </form>
+
+    <p class="mt-4 text-center text-sm text-slate-700">
+      New here? <a href="register.html" class="inline-block min-h-[44px] py-3 font-semibold text-brand underline">Create an account</a>
+    </p>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+
+    function checkEmail() {
+      const v = email.value.trim();
+      if (!v) return setFieldError(email, 'Email is required.');
+      if (!isValidEmail(v)) return setFieldError(email, 'Enter a valid email like name@college.edu.');
+      return setFieldError(email, '');
+    }
+    function checkPassword() {
+      return setFieldError(password, password.value ? '' : 'Password is required.');
+    }
+
+    email.addEventListener('blur', checkEmail);
+    password.addEventListener('blur', checkPassword);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ok = [checkEmail(), checkPassword()].every(Boolean); // run both so both errors show
+      if (ok) window.location.href = 'home.html'; // no real auth in M2
+    });
+  </script>
+</body>
+</html>

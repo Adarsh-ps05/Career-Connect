@@ -1,0 +1,19 @@
+/* Only what Tailwind can't do easily. */
+
+/* Clear indigo focus ring on every interactive element (never remove outline). */
+:focus-visible {
+  outline: 3px solid #4F46E5;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Keep the focus ring visible on dark/indigo buttons too. */
+.bg-brand:focus-visible,
+.bg-brand-dark:focus-visible {
+  outline-color: #1E1B4B;
+}
+
+/* Honour the "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

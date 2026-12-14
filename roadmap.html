@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap · Career Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/common.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900">
+  <div id="navbar"></div>
+
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <h1 class="text-2xl font-bold md:text-3xl">Your learning roadmap</h1>
+    <p class="mt-2 text-slate-700">Work through the stages in order. Tick "Mark done" as you finish each one.</p>
+    <div id="roadmap" class="mt-6"></div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    const roadmapEl = document.getElementById('roadmap');
+    const DONE_KEY = 'cc_roadmap_done';
+
+    function getDone() {
+      try { return JSON.parse(localStorage.getItem(DONE_KEY)) || []; } catch (e) { return []; }
+    }
+    function saveDone(list) {
+      try { localStorage.setItem(DONE_KEY, JSON.stringify(list)); } catch (e) { /* storage blocked: still works for this visit */ }
+    }
+
+    function stageCard(s, done) {
+      const links = s.resources.map((r) =>
+        '<li><a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center text-brand underline">' + escapeHtml(r.title) + ' <span aria-hidden="true">&nbsp;↗</span><span class="sr-only">(opens in a new tab)</span></a></li>'
+      ).join('');
+      return '<li class="relative pb-6 pl-10">' +
+        '<span class="stage-dot absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border-2 font-bold ' +
+        (done ? 'border-green-600 bg-green-600 text-white' : 'border-brand bg-white text-brand') + '">' + (done ? '✓' : s.stage) + '</span>' +
+        '<div class="rounded-xl border p-4 ' + (done ? 'border-green-300 bg-green-50' : 'border-slate-200 bg-white') + '">' +
+        '<p class="text-sm font-medium text-slate-600">Stage ' + s.stage + ' · ~' + s.weeks + ' weeks</p>' +
+        '<h2 class="text-lg font-semibold ' + (done ? 'line-through decoration-slate-400' : '') + '">' + escapeHtml(s.skill) + '</h2>' +
+        '<p class="mt-2"><span class="font-semibold">Why it matters:</span> ' + escapeHtml(s.why) + '</p>' +
+        '<ul class="mt-2">' + links + '</ul>' +
+        '<label class="mt-2 flex min-h-[44px] cursor-pointer items-center gap-3 font-medium">' +
+        '<input type="checkbox" data-stage="' + s.stage + '" class="done-box h-6 w-6 accent-indigo-600"' + (done ? ' checked' : '') + '>' +
+        'Mark done</label></div></li>';
+    }
+
+    function renderStages(stages) {
+      const done = getDone();
+      roadmapEl.innerHTML = '<ol class="relative">' +
+        '<div class="absolute bottom-0 left-4 top-0 -z-0 w-0.5 bg-slate-300" aria-hidden="true"></div>' +
+        stages.map((s) => stageCard(s, done.includes(s.stage))).join('') + '</ol>';
+      roadmapEl.querySelectorAll('.done-box').forEach((box) => {
+        box.addEventListener('change', () => {
+          const n = Number(box.dataset.stage);
+          const list = getDone().filter((x) => x !== n);
+          if (box.checked) list.push(n);
+          saveDone(list);
+          renderStages(stages);
+          roadmapEl.querySelector('[data-stage="' + n + '"]').focus(); // keep keyboard position
+        });
+      });
+    }
+
+    async function loadRoadmap() {
+      showLoading(roadmapEl);
+      try {
+        const stages = await loadJSON('data/roadmap.json');
+        if (!stages.length) return showEmpty(roadmapEl, 'Nothing here yet… your roadmap will appear after your test.', { label: 'Go to dashboard', href: 'dashboard.html' });
+        renderStages(stages);
+      } catch (err) {
+        showError(roadmapEl, "We couldn't load your roadmap.", loadRoadmap);
+      }
+    }
+    loadRoadmap();
+  </script>
+</body>
+</html>

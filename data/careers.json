@@ -1,0 +1,10 @@
+[
+  { "id": "aiml", "title": "AI / Machine Learning Engineer", "icon": "🤖", "summary": "Builds models that learn from data to make predictions and decisions." },
+  { "id": "webdev", "title": "Full-Stack Developer", "icon": "💻", "summary": "Creates both the screens users see and the servers behind them." },
+  { "id": "data", "title": "Data Analyst", "icon": "📊", "summary": "Turns raw numbers into charts and insights that guide decisions." },
+  { "id": "cyber", "title": "Cybersecurity Analyst", "icon": "🛡️", "summary": "Protects systems and data by finding and fixing security weaknesses." },
+  { "id": "cloud", "title": "Cloud / DevOps Engineer", "icon": "☁️", "summary": "Keeps apps running smoothly on the cloud with automated pipelines." },
+  { "id": "mobile", "title": "Mobile App Developer", "icon": "📱", "summary": "Designs and builds apps for Android and iPhone." },
+  { "id": "uiux", "title": "UI/UX Designer", "icon": "🎨", "summary": "Shapes how products look and feel so they are easy and enjoyable to use." },
+  { "id": "qa", "title": "QA / Test Engineer", "icon": "🧪", "summary": "Finds bugs before users do by testing software carefully." }
+]

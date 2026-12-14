@@ -1,0 +1,33 @@
+[
+  { "id": "aiml-d-01", "roleId": "aiml", "type": "mcq", "q": "Which of these is an example of supervised learning?", "options": ["Grouping customers with no labels", "Predicting house prices from labelled examples", "Teaching a robot by trial and reward", "Compressing an image"], "answer": 1 },
+  { "id": "aiml-d-02", "roleId": "aiml", "type": "mcq", "q": "What is a 'training set' used for?", "options": ["Showing results to users", "Teaching the model patterns", "Storing passwords", "Drawing charts"], "answer": 1 },
+  { "id": "aiml-d-03", "roleId": "aiml", "type": "mcq", "q": "A model that memorises training data but fails on new data is…", "options": ["Underfitting", "Overfitting", "Well generalised", "Normalised"], "answer": 1 },
+
+  { "id": "webdev-d-01", "roleId": "webdev", "type": "mcq", "q": "Which language adds behaviour and interactivity to a web page?", "options": ["HTML", "CSS", "JavaScript", "SQL"], "answer": 2 },
+  { "id": "webdev-d-02", "roleId": "webdev", "type": "mcq", "q": "What does a backend server usually do?", "options": ["Choose font colours", "Handle data and business logic", "Draw buttons", "Print documents"], "answer": 1 },
+  { "id": "webdev-d-03", "roleId": "webdev", "type": "mcq", "q": "Which HTTP method is normally used to fetch data?", "options": ["GET", "POST", "DELETE", "PATCH"], "answer": 0 },
+
+  { "id": "data-d-01", "roleId": "data", "type": "mcq", "q": "Which measure gives the 'middle' value of a sorted list?", "options": ["Mean", "Median", "Mode", "Range"], "answer": 1 },
+  { "id": "data-d-02", "roleId": "data", "type": "mcq", "q": "Which SQL keyword filters rows?", "options": ["SELECT", "ORDER BY", "WHERE", "JOIN"], "answer": 2 },
+  { "id": "data-d-03", "roleId": "data", "type": "mcq", "q": "Which chart best shows a trend over time?", "options": ["Line chart", "Pie chart", "Scatter of names", "Word list"], "answer": 0 },
+
+  { "id": "cyber-d-01", "roleId": "cyber", "type": "mcq", "q": "What is phishing?", "options": ["A fast network cable", "Tricking people into revealing secrets", "A type of firewall", "Backing up files"], "answer": 1 },
+  { "id": "cyber-d-02", "roleId": "cyber", "type": "mcq", "q": "Which is the strongest password habit?", "options": ["Reuse one password", "Use a long unique passphrase", "Use your birth date", "Share it with friends"], "answer": 1 },
+  { "id": "cyber-d-03", "roleId": "cyber", "type": "mcq", "q": "What does a firewall do?", "options": ["Cools the server", "Filters network traffic", "Writes code", "Speeds up Wi-Fi"], "answer": 1 },
+
+  { "id": "cloud-d-01", "roleId": "cloud", "type": "mcq", "q": "What is a container (e.g. Docker) mainly used for?", "options": ["Packaging an app with what it needs to run", "Editing photos", "Storing emails", "Printing"], "answer": 0 },
+  { "id": "cloud-d-02", "roleId": "cloud", "type": "mcq", "q": "CI/CD helps teams to…", "options": ["Design logos", "Build, test and release code automatically", "Buy hardware", "Write essays"], "answer": 1 },
+  { "id": "cloud-d-03", "roleId": "cloud", "type": "mcq", "q": "Which is a major cloud provider?", "options": ["AWS", "HTML", "Excel", "Bluetooth"], "answer": 0 },
+
+  { "id": "mobile-d-01", "roleId": "mobile", "type": "mcq", "q": "Which language is commonly used for native Android apps?", "options": ["Kotlin", "COBOL", "Fortran", "Perl"], "answer": 0 },
+  { "id": "mobile-d-02", "roleId": "mobile", "type": "mcq", "q": "Why is responsive layout important on phones?", "options": ["Screens come in many sizes", "Phones have no screens", "It saves battery only", "It is not important"], "answer": 0 },
+  { "id": "mobile-d-03", "roleId": "mobile", "type": "mcq", "q": "Which framework builds apps for both Android and iOS from one codebase?", "options": ["Flutter", "Photoshop", "Excel", "Jupyter"], "answer": 0 },
+
+  { "id": "uiux-d-01", "roleId": "uiux", "type": "mcq", "q": "What is a wireframe?", "options": ["A rough layout sketch of a screen", "A type of cable", "A database table", "A test report"], "answer": 0 },
+  { "id": "uiux-d-02", "roleId": "uiux", "type": "mcq", "q": "Good colour contrast mainly helps…", "options": ["Text be readable", "Pages load faster", "Servers stay cool", "Code compile"], "answer": 0 },
+  { "id": "uiux-d-03", "roleId": "uiux", "type": "mcq", "q": "UX research often starts by…", "options": ["Talking to and observing users", "Writing the database", "Buying ads", "Choosing a logo only"], "answer": 0 },
+
+  { "id": "qa-d-01", "roleId": "qa", "type": "mcq", "q": "What is a bug?", "options": ["A feature request", "A flaw that makes software behave wrongly", "A server", "A test tool"], "answer": 1 },
+  { "id": "qa-d-02", "roleId": "qa", "type": "mcq", "q": "A test case usually includes…", "options": ["Steps and an expected result", "Only a title", "A company logo", "A salary"], "answer": 0 },
+  { "id": "qa-d-03", "roleId": "qa", "type": "mcq", "q": "Regression testing checks that…", "options": ["New changes did not break old features", "The UI is pretty", "Servers are cheap", "Code has comments"], "answer": 0 }
+]
